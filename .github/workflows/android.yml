@@ -1,41 +1,27 @@
 name: Compilar MusicFlow APK
-
 on:
   workflow_dispatch:
   push:
     branches: [main]
-
 permissions:
   contents: read
-
 jobs:
   apk:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Descargar proyecto
-        uses: actions/checkout@v4
-
-      - name: Configurar Java
-        uses: actions/setup-java@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
-      - name: Preparar Android SDK
-        uses: android-actions/setup-android@v4
-
-      - name: Instalar SDK de Android
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
-
-      - name: Configurar Gradle
-        uses: gradle/actions/setup-gradle@v4
+      - uses: android-actions/setup-android@v4
+      - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
-      - name: Compilar APK
+      - name: Instalar SDK de Android
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Compilar APK de prueba
         run: gradle --no-daemon :app:assembleDebug
-
       - name: Publicar APK
         uses: actions/upload-artifact@v4
         with:
